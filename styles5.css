@@ -1,0 +1,273 @@
+<style>
+        * {
+            box-sizing:border-box ;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: url("wall.jpeg.jpg") no-repeat center center / cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #6d4c5c;
+        }
+
+        /* Butang Buka Menu di bucu kiri atas */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left:10px;
+            background-color: #f0719c;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(240, 113, 156, 0.4);
+            transition: all 0.25s ease;
+            z-index: 900;
+        }
+
+        .menu-toggle:hover {
+            background-color: #e05786;
+            transform: translateY(-2px);
+        }
+
+        /* Lapisan gelap lutsinar bila menu terbuka */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(109, 76, 92, 0.25);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 950;
+        }
+
+        .overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Menu Menegak di Tepi (Sidebar) */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -260px; /* Disembunyikan di luar skrin dahulu */
+            width: 240px;
+            height: 100%;
+            background-color: #fff5f8;
+            border-right: 3px solid #ffc2d4;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 5px 0 25px rgba(244, 143, 177, 0.3);
+            transition: left 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sidebar.open {
+            left: 0; /* Muncul masuk ke skrin */
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #ffb3c6;
+        }
+
+        .sidebar-header span {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #e56b96;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: #c94f7c;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .close-btn:hover {
+            color: #8a3454;
+        }
+
+        .nav-btn {
+            display: block;
+            text-decoration: none;
+            color: #c94f7c;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 12px 18px;
+            border-radius: 16px;
+            transition: all 0.25s ease;
+            background-color: #ffffff;
+            border: 1.5px solid #ffe0ea;
+        }
+
+        .nav-btn:hover {
+            background-color: #ffc2d4;
+            color: #7d2847;
+            transform: translateX(5px);
+        }
+
+        .nav-btn.active {
+            background-color: #f0719c;
+            color: #ffffff;
+            border-color: #f0719c;
+        }
+		
+		.btn1 { display: block;
+            text-decoration: none;
+            color:#ffffff;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 12px 18px;
+            border-radius: 16px;
+            transition: all 0.21s ease;
+            background-color: #ffffff;
+            border: 1.5px solid #ffffff;
+        }
+		
+		.btn1:hover {
+           /* color button */
+            background-color: #7d2847  ;
+            color: #7d2847;
+            transform: translateX(1px);
+        }
+		
+		.btn1.active {
+            background-color: #f0719c;
+            color: #ffffff;
+            border-color: #f0719c;
+        }
+
+        /* Kad Utama */
+        .card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 520px;
+            padding: 35px 30px;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(244, 143, 177, 0.25);
+            border: 3px solid #ffc2d4;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #e56b96;
+            font-size: 1.40rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+  .info-box /* box pertama */ {
+            background-color: #fff5f8;
+            border-radius: 18px;
+            padding: 18px 22px;
+            text-align: left;
+            margin-bottom: 22px;
+            border: 1.5px dashed #ffb3c6;
+            line-height: 1.9;
+            font-size: 0.98rem;
+        }
+
+        .info-box strong {
+            color: #d95d89;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffb3c6, transparent);
+            margin: 22px 0;
+        }
+
+        h2 {
+            color: #e56b96;
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+		
+		h3 { color: #d95d89;
+           
+        }
+		
+		 p { color: #d95d89;
+		           
+		}
+		
+		
+
+        .edu-box /* box kedua */ {
+            background-color: #fff9fb;
+            border-radius: 18px;
+            padding: 16px 22px;
+            text-align: left;
+            margin-bottom: 26px;
+            border: 1.5px solid #ffe0ea;
+        }
+
+       
+
+        .edu-box ul {
+            list-style-type: none;
+            padding-left: 14px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+		
+        }
+		
+		.edu-box li {color: #d95d89;
+		}
+		
+		
+		
+
+        .edu-box ul, li:before {
+            content: "✿ ";
+            color: #f48fb1;
+        }
+		
+		
+		.edu-box table {
+             width: 90%; 
+             margin: 12px auto;
+             border-collapse: collapse; 
+             color: #E33A6A;
+             font-size: 1rem;
+        }
+
+
+        .edu-box td, th {
+              padding: 10px 14px;
+              text-align: center;
+        }
+		
+		
+		
+		
+		
+
+   
+    </style>
